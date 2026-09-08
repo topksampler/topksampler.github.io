@@ -25,6 +25,8 @@ type MarkdownBlockquoteProps = React.BlockquoteHTMLAttributes<HTMLQuoteElement> 
     children?: React.ReactNode;
 };
 
+type MarkdownImgProps = React.ImgHTMLAttributes<HTMLImageElement>;
+
 const normalizeNoteMatchText = (value: string) =>
     value
         .toLowerCase()
@@ -117,7 +119,7 @@ const ReadingPage: React.FC<ReadingPageProps> = ({
                 </blockquote>
             );
         },
-        img({ src, alt, ...props }) {
+        img({ src, alt, ...props }: MarkdownImgProps) {
             return (
                 <span className="post-figure">
                     <img className="post-figure-img" src={src} alt={alt || ''} {...props} />
