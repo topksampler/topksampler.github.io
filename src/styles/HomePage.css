@@ -236,6 +236,7 @@
     font-weight: 400;
     line-height: 1.45;
     color: var(--color-gray-300);
+    text-transform: lowercase;
     transition: color 0.2s ease;
 }
 

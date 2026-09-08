@@ -116,6 +116,14 @@ const ReadingPage: React.FC<ReadingPageProps> = ({
                     {children}
                 </blockquote>
             );
+        },
+        img({ src, alt, ...props }) {
+            return (
+                <span className="post-figure">
+                    <img className="post-figure-img" src={src} alt={alt || ''} {...props} />
+                    {alt ? <span className="post-figure-caption">{alt}</span> : null}
+                </span>
+            );
         }
     };
 

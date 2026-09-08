@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#1a1a1a"/>
+</marker>
+<marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#5c5c5c"/>
+</marker>
+<marker id="arrow-reject" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#c45c26"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<text x="380.0" y="32" text-anchor="middle" font-family="Georgia, Times, serif" font-size="18" fill="#1a1a1a">The DELTA loop</text>
+<text x="380.0" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5c5c5c">CI/CD for model knowledge: measure, build, choose, run, gate, remember. Or refuse.</text>
+<rect x="37.0" y="118" width="86" height="52" rx="6" fill="#efe8dc" stroke="#2c4a6e" stroke-width="1.5"/>
+<text x="80.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">world</text>
+<text x="80.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">new tag</text>
+<line x1="123.0" y1="144.0" x2="135.0" y2="144.0" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="137.0" y="118" width="86" height="52" rx="6" fill="#fff" stroke="#2c4a6e" stroke-width="1.5"/>
+<text x="180.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">SENSE</text>
+<text x="180.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">measure drift</text>
+<line x1="223.0" y1="144.0" x2="235.0" y2="144.0" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="237.0" y="118" width="86" height="52" rx="6" fill="#fff" stroke="#2c4a6e" stroke-width="1.5"/>
+<text x="280.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">BUILD</text>
+<text x="280.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">freeze exam</text>
+<line x1="323.0" y1="144.0" x2="335.0" y2="144.0" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="337.0" y="118" width="86" height="52" rx="6" fill="#fff" stroke="#2c4a6e" stroke-width="1.5"/>
+<text x="380.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">DECIDE</text>
+<text x="380.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">cheapest fix</text>
+<line x1="423.0" y1="144.0" x2="435.0" y2="144.0" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="437.0" y="118" width="86" height="52" rx="6" fill="#fff" stroke="#2c4a6e" stroke-width="1.5"/>
+<text x="480.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">ADAPT</text>
+<text x="480.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">run it</text>
+<line x1="523.0" y1="144.0" x2="535.0" y2="144.0" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="537.0" y="118" width="86" height="52" rx="6" fill="#fff" stroke="#c45c26" stroke-width="1.5"/>
+<text x="580.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">VERIFY</text>
+<text x="580.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">gates</text>
+<line x1="623.0" y1="144.0" x2="635.0" y2="144.0" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="637.0" y="118" width="86" height="52" rx="6" fill="#fff" stroke="#2c4a6e" stroke-width="1.5"/>
+<text x="680.0" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">MEMORY</text>
+<text x="680.0" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">promote</text>
+<line x1="580.0" y1="170" x2="580.0" y2="228" stroke="#c45c26" stroke-width="1.4" marker-end="url(#arrow-reject)"/>
+<rect x="510.0" y="232" width="140" height="36" rx="6" fill="#fff" stroke="#c45c26" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="580.0" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#c45c26">reject / rollback</text>
+<path d="M 680.0 118 C 680.0 76.0, 180.0 76.0, 180.0 118" fill="none" stroke="#5c5c5c" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+<text x="430.0" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">active model</text>
+<text x="380.0" y="324" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#5c5c5c">VERIFY can fail closed. MEMORY holds one live pointer. The next world change starts SENSE again.</text>
+</svg>
