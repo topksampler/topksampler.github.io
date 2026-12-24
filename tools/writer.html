@@ -314,6 +314,7 @@
         }
 
         .metadata input,
+        .metadata select,
         .post-tools select {
             flex: 1;
             padding: 0.5rem;
@@ -325,6 +326,7 @@
         }
 
         .metadata input:focus,
+        .metadata select:focus,
         .post-tools select:focus {
             outline: none;
             border-color: var(--accent);
@@ -596,6 +598,11 @@ WRITER</pre>
         <input type="text" id="title" placeholder="Post Title">
         <input type="text" id="slug" placeholder="url-slug (auto-generated)">
         <input type="date" id="date">
+        <select id="category" aria-label="Post category" onchange="saveToStorage()">
+            <option value="">Select category</option>
+            <option value="technical">Technical</option>
+            <option value="philosophy">Philosophy</option>
+        </select>
     </div>
 
     <div class="post-tools">
@@ -697,6 +704,7 @@ Select text in the preview to add margin notes."></textarea>
         const titleInput = document.getElementById('title');
         const slugInput = document.getElementById('slug');
         const dateInput = document.getElementById('date');
+        const categoryInput = document.getElementById('category');
         const notesList = document.getElementById('notes-list');
         const noteIdeasPanel = document.getElementById('note-ideas');
         const noteCount = document.getElementById('note-count');
@@ -844,6 +852,7 @@ Select text in the preview to add margin notes."></textarea>
                 id: id || 'untitled',
                 title: titleInput.value.trim() || 'Untitled',
                 date: dateInput.value,
+                category: categoryInput.value,
                 content: editor.value,
                 sideNotes: notes.map((note, index) => ({
                     id: String(index + 1),
@@ -861,6 +870,7 @@ Select text in the preview to add margin notes."></textarea>
             if (!post.title.trim()) errors.push('Add a title.');
             if (!post.id || post.id === 'untitled') errors.push('Add a real URL slug.');
             if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.id)) errors.push('Slug must use lowercase letters, numbers, and single hyphens.');
+            if (!post.category) errors.push('Select a category for the homepage.');
             if (!post.date) errors.push('Add a publish date.');
             if (!post.content.trim()) errors.push('Write the article content.');
 
@@ -1337,6 +1347,7 @@ Select text in the preview to add margin notes."></textarea>
             currentPostId = post.id;
             titleInput.value = post.title || '';
             slugInput.value = post.id || '';
+            categoryInput.value = post.category || '';
             dateInput.value = post.date || new Date().toISOString().split('T')[0];
             editor.value = post.content || '';
             notes = (post.sideNotes || []).map((note, index) => ({
@@ -1449,6 +1460,7 @@ Select text in the preview to add margin notes."></textarea>
                 editor.value = '';
                 titleInput.value = '';
                 slugInput.value = '';
+                categoryInput.value = '';
                 notes = [];
                 noteIdeas = [];
                 currentPostId = '';
@@ -1469,6 +1481,7 @@ Select text in the preview to add margin notes."></textarea>
                 title: titleInput.value,
                 slug: slugInput.value,
                 date: dateInput.value,
+                category: categoryInput.value,
                 content: editor.value,
                 notes: notes,
                 currentPostId: currentPostId
@@ -1484,6 +1497,7 @@ Select text in the preview to add margin notes."></textarea>
                     const data = JSON.parse(saved);
                     titleInput.value = data.title || '';
                     slugInput.value = data.slug || '';
+                    categoryInput.value = data.category || '';
                     dateInput.value = data.date || new Date().toISOString().split('T')[0];
                     editor.value = data.content || '';
                     notes = data.notes || [];

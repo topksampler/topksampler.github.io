@@ -1,18 +1,14 @@
 import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism';
 import { atomDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import remarkGfm from 'remark-gfm';
-import '../styles/ReadingPage.css';
 import type { Post, SideNote } from '../utils/contentLoader';
 
 interface ReadingPageProps {
     post: Post;
     prevPost?: { id: string; title: string } | null;
     nextPost?: { id: string; title: string } | null;
-    onBack: () => void;
-    onNavigate: (postId: string) => void;
 }
 
 type MarkdownCodeProps = React.HTMLAttributes<HTMLElement> & {
@@ -60,12 +56,11 @@ const useSectionsWithNotes = (content: string, sideNotes?: SideNote[]) => {
 const ReadingPage: React.FC<ReadingPageProps> = ({
     post,
     prevPost,
-    nextPost,
-    onBack,
-    onNavigate
+    nextPost
 }) => {
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('en-US', {
+            timeZone: 'UTC',
             month: 'long',
             day: 'numeric',
             year: 'numeric'
@@ -91,7 +86,7 @@ const ReadingPage: React.FC<ReadingPageProps> = ({
     const sectionsWithNotes = useSectionsWithNotes(post.content, post.sideNotes);
 
     const markdownComponents = {
-        code({ inline, className, children, ...props }: MarkdownCodeProps) {
+        code({ inline, className, children }: MarkdownCodeProps) {
             const match = /language-(\w+)/.exec(className || '');
             return !inline && match ? (
                 <div className="code-block">
@@ -107,22 +102,22 @@ const ReadingPage: React.FC<ReadingPageProps> = ({
                     </SyntaxHighlighter>
                 </div>
             ) : (
-                <code className={className} {...props}>
+                <code className={className}>
                     {children}
                 </code>
             );
         },
-        blockquote({ children, ...props }: MarkdownBlockquoteProps) {
+        blockquote({ children }: MarkdownBlockquoteProps) {
             return (
-                <blockquote className="styled-quote" {...props}>
+                <blockquote className="styled-quote">
                     {children}
                 </blockquote>
             );
         },
-        img({ src, alt, ...props }: MarkdownImgProps) {
+        img({ src, alt }: MarkdownImgProps) {
             return (
                 <span className="post-figure">
-                    <img className="post-figure-img" src={src} alt={alt || ''} {...props} />
+                    <img className="post-figure-img" src={src} alt={alt || ''} />
                     {alt ? <span className="post-figure-caption">{alt}</span> : null}
                 </span>
             );
@@ -133,129 +128,62 @@ const ReadingPage: React.FC<ReadingPageProps> = ({
         <div className="reading-page">
             <div className="noise-overlay" />
 
-            <motion.header
-                className="reading-header"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-            >
-                <motion.button
-                    className="back-btn"
-                    onClick={onBack}
-                    whileHover={{ x: -4 }}
-                    whileTap={{ scale: 0.95 }}
-                >
+            <header className="reading-header">
+                <a href="/" className="back-btn">
                     ← back
-                </motion.button>
-                <pre className="mini-logo" onClick={onBack}>{miniLogo}</pre>
+                </a>
+                <a href="/" className="mini-logo" aria-label="Caffeine Brain">{miniLogo}</a>
                 <span className="reading-date">{formatDate(post.date)}</span>
-            </motion.header>
+            </header>
 
             <div className="reading-layout">
-                <motion.article
-                    className="reading-content"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                >
+                <article className="reading-content">
                     <div className="title-divider" />
                     <h1 className="reading-title">{post.title}</h1>
                     <div className="title-divider" />
 
-                    {/* Desktop: render sections with side notes absolutely positioned */}
-                    <div className="markdown-body desktop-content">
-                        {sectionsWithNotes.map((section) => {
-                            const leftNotes = section.notes.filter(n => n.side === 'left');
-                            const rightNotes = section.notes.filter(n => n.side === 'right' || !n.side);
-
-                            return (
-                                <div key={section.id} className="content-section-desktop">
-                                    {/* Left notes - absolutely positioned */}
-                                    {leftNotes.length > 0 && (
-                                        <div className="side-notes-absolute left">
-                                            {leftNotes.map((note) => (
-                                                <div key={note.id} className="side-note">
-                                                    <p>{note.note}</p>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    )}
-
-                                    {/* Main content */}
-                                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-                                        {section.content}
-                                    </ReactMarkdown>
-
-                                    {/* Right notes - absolutely positioned */}
-                                    {rightNotes.length > 0 && (
-                                        <div className="side-notes-absolute right">
-                                            {rightNotes.map((note) => (
-                                                <div key={note.id} className="side-note">
-                                                    <p>{note.note}</p>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
-
-                    {/* Mobile: render sections with notes stacked after each */}
-                    <div className="markdown-body mobile-content">
-                        {sectionsWithNotes.map((section) => (
-                            <div key={section.id} className="content-section">
+                    <div className="markdown-body">
+                        {sectionsWithNotes.map(section => (
+                            <section key={section.id} className="content-section">
                                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
                                     {section.content}
                                 </ReactMarkdown>
-
-                                {section.notes.length > 0 && (
-                                    <div className="section-notes">
-                                        {section.notes.map((note) => (
-                                            <div key={note.id} className="section-note">
-                                                <span className="section-note-marker">◆</span>
-                                                <p>{note.note}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
+                                {(['left', 'right'] as const).map(side => {
+                                    const notes = section.notes.filter(note => (note.side || 'right') === side);
+                                    return notes.length > 0 && (
+                                        <aside key={side} className={`side-notes-absolute ${side}`}>
+                                            {notes.map(note => (
+                                                <div key={note.id} className="side-note">
+                                                    <p>{note.note}</p>
+                                                </div>
+                                            ))}
+                                        </aside>
+                                    );
+                                })}
+                            </section>
                         ))}
                     </div>
-                </motion.article>
+                </article>
             </div>
 
-            <motion.footer
-                className="reading-footer"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-            >
+            <footer className="reading-footer">
                 <div className="nav-divider" />
                 <nav className="post-navigation">
                     {prevPost ? (
-                        <motion.button
-                            className="nav-btn prev"
-                            onClick={() => onNavigate(prevPost.id)}
-                            whileHover={{ x: -4 }}
-                        >
+                        <a className="nav-btn prev" href={`/post/${prevPost.id}/`}>
                             <span className="nav-arrow">←</span>
                             <span className="nav-title">{prevPost.title}</span>
-                        </motion.button>
+                        </a>
                     ) : <div />}
 
                     {nextPost ? (
-                        <motion.button
-                            className="nav-btn next"
-                            onClick={() => onNavigate(nextPost.id)}
-                            whileHover={{ x: 4 }}
-                        >
+                        <a className="nav-btn next" href={`/post/${nextPost.id}/`}>
                             <span className="nav-title">{nextPost.title}</span>
                             <span className="nav-arrow">→</span>
-                        </motion.button>
+                        </a>
                     ) : <div />}
                 </nav>
-            </motion.footer>
+            </footer>
         </div>
     );
 };

@@ -1,48 +1,27 @@
-import { motion } from 'framer-motion';
-import '../styles/AboutPage.css';
+import type { Post } from '../utils/contentLoader';
 
-interface AboutPageProps {
-    onBack: () => void;
-}
-
-const AboutPage = ({ onBack }: AboutPageProps) => {
+const AboutPage = ({ posts }: { posts: Post[] }) => {
     return (
         <div className="about-page">
             <div className="noise-overlay" />
 
-            <motion.header
-                className="about-header"
-                initial={{ opacity: 0, y: -16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-            >
-                <motion.button
-                    type="button"
-                    className="about-back"
-                    onClick={onBack}
-                    whileHover={{ x: -4 }}
-                    whileTap={{ scale: 0.97 }}
-                >
+            <header className="about-header">
+                <a className="about-back" href="/">
                     ← index
-                </motion.button>
+                </a>
 
-                <button type="button" className="about-wordmark" onClick={onBack}>
+                <a href="/" className="about-wordmark">
                     caffeine brain
-                </button>
+                </a>
 
                 <span className="about-route">03 / about</span>
-            </motion.header>
+            </header>
 
-            <motion.main
-                className="about-layout"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.15 }}
-            >
+            <main className="about-layout">
                 <section className="about-identity" aria-labelledby="about-name">
                     <span className="about-kicker">identity / author</span>
                     <h1 id="about-name" className="about-name">
-                        Lalithnarayan
+                        Lalithnarayan{' '}
                         <span>Chandrashekar</span>
                     </h1>
                     <figure className="about-portrait">
@@ -93,6 +72,17 @@ const AboutPage = ({ onBack }: AboutPageProps) => {
                         </div>
                     </dl>
 
+                    {posts.length > 0 && (
+                        <nav className="about-profiles" aria-label="Recent technical writing">
+                            {posts.map(post => (
+                                <a key={post.id} href={`/post/${post.id}/`}>
+                                    <span>technical / {post.date.slice(0, 4)}</span>
+                                    <strong>{post.title} →</strong>
+                                </a>
+                            ))}
+                        </nav>
+                    )}
+
                     <nav className="about-profiles" aria-label="Public profiles">
                         <a
                             href="https://github.com/amd-lalithnc"
@@ -120,7 +110,7 @@ const AboutPage = ({ onBack }: AboutPageProps) => {
                         </a>
                     </nav>
                 </section>
-            </motion.main>
+            </main>
 
             <footer className="about-footer">
                 <span>where the map meets the territory</span>

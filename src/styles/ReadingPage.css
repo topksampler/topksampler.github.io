@@ -90,17 +90,9 @@
     margin: 0 auto;
 }
 
-/* Desktop content - single column, notes absolutely positioned */
-.desktop-content {
-    max-width: 650px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-/* Each section wrapper - relative for absolute note positioning */
-.content-section-desktop {
+.content-section {
     position: relative;
-    margin-bottom: 0;
+    min-width: 0;
 }
 
 /* Absolutely positioned side notes */
@@ -174,11 +166,6 @@
     line-height: 1.3;
     max-width: 600px;
     text-transform: lowercase;
-}
-
-/* Desktop content wrapper */
-.desktop-content {
-    width: 100%;
 }
 
 /* Markdown content styling */
@@ -510,83 +497,41 @@
     margin-right: 0.5rem;
 }
 
-/* Desktop/Mobile content switching */
-.desktop-content {
-    display: block;
-}
-
-.mobile-content {
-    display: none;
-}
-
-/* Section notes - mobile only */
-.content-section {
-    width: 100%;
-    min-width: 0;
-    margin-bottom: 1rem;
-}
-
-.section-notes {
-    margin: 1.5rem 0 2.5rem;
-    padding: 1rem 1.25rem;
-    border-left: 2px solid var(--color-gray-700);
-    background: rgba(255, 255, 255, 0.015);
-}
-
-.section-note {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    margin-bottom: 0.75rem;
-}
-
-.section-note:last-child {
-    margin-bottom: 0;
-}
-
-.section-note-marker {
-    color: var(--color-gray-600);
-    font-size: 0.6rem;
-    margin-top: 0.3rem;
-    flex-shrink: 0;
-}
-
-.section-note p {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    line-height: 1.6;
-    color: var(--color-gray-500);
-    margin: 0;
-    font-style: italic;
-}
-
-/* Responsive */
 @media (max-width: 1200px) {
     .reading-layout {
         max-width: 700px;
         margin: 0 auto;
     }
 
-    .content-row {
-        grid-template-columns: 1fr;
+    .content-section {
+        margin-bottom: 1rem;
     }
 
-    .side-notes-column {
-        display: none;
+    .content-section .side-notes-absolute {
+        position: static;
+        width: 100%;
+        margin: 1.5rem 0 2.5rem;
+        padding: 1rem 1.25rem;
+        border-left: 2px solid var(--color-gray-700);
+        background: rgba(255, 255, 255, 0.015);
+        text-align: left;
+        gap: 0.75rem;
     }
 
-    /* Switch to mobile content with section notes */
-    .desktop-content {
-        display: none;
+    .side-note {
+        display: flex;
+        max-width: none;
+        gap: 0.75rem;
     }
 
-    .mobile-content {
-        display: block;
+    .side-note::before {
+        content: "◆";
+        font-size: 0.6rem;
+        color: var(--color-gray-600);
     }
 
-    /* Hide the bottom notes on mobile since they're now inline */
-    .article-notes {
-        display: none;
+    .side-note p {
+        font-size: 0.8rem;
     }
 }
 
@@ -623,7 +568,7 @@
         font-size: 0.95rem;
     }
 
-    .mobile-content {
+    .markdown-body {
         width: 100%;
         max-width: 100%;
     }
@@ -683,7 +628,7 @@
         font-size: 0.8rem;
     }
 
-    .section-notes {
+    .content-section .side-notes-absolute {
         padding: 0.9rem 1rem;
     }
 }

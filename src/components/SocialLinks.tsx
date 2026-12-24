@@ -1,6 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import '../styles/SocialLinks.css';
 
 interface SocialLink {
     id: string;
@@ -43,59 +41,24 @@ const SocialLinks = () => {
         }
     ];
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.3
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 10 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                type: "spring",
-                stiffness: 150,
-                damping: 12
-            }
-        }
-    };
-
     return (
-        <motion.div
-            className="social-links-container"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-        >
+        <div className="social-links-container">
             <div className="social-icons">
                 {socials.map((social) => (
-                    <motion.a
+                    <a
                         key={social.id}
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="social-link"
-                        variants={itemVariants}
-                        whileHover={{
-                            scale: 1.15,
-                            transition: { duration: 0.2 }
-                        }}
-                        whileTap={{ scale: 0.95 }}
                         title={social.name}
                     >
                         {social.icon}
-                    </motion.a>
+                    </a>
                 ))}
             </div>
             <span className="handle">@topksampler</span>
-        </motion.div>
+        </div>
     );
 };
 

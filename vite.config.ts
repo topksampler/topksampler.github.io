@@ -15,6 +15,7 @@ interface WriterSideNote {
 interface WriterPost {
   id: string;
   title: string;
+  category: 'philosophy' | 'technical';
   date: string;
   content: string;
   sideNotes?: WriterSideNote[];
@@ -44,6 +45,7 @@ const normalizePost = (input: WriterPost): WriterPost => ({
   id: input.id,
   title: input.title,
   date: input.date,
+  category: input.category,
   content: input.content,
   sideNotes: (input.sideNotes || []).map((note, index) => ({
     id: String(index + 1),
@@ -79,6 +81,17 @@ const listPosts = async () => {
   return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 };
 
+// Some older articles use a different filename from their public slug.
+const fileForPost = async (id: string) => {
+  const posts = await listPosts();
+  const match = posts.find(post => post.id === id);
+  if (match) return match.fileName;
+  if (posts.some(post => post.fileName === `${id}.json`)) {
+    throw Error('This filename is used by another article. Choose a different slug.');
+  }
+  return `${id}.json`;
+};
+
 const writerApiPlugin = (): Plugin => ({
   name: 'caffeine-writer-api',
   configureServer(server: ViteDevServer) {
@@ -99,7 +112,8 @@ const writerApiPlugin = (): Plugin => ({
         }
 
         if (req.method === 'GET' && id && slugPattern.test(id)) {
-          sendJson(res, 200, { post: await readPost(id) });
+          const fileName = await fileForPost(id);
+          sendJson(res, 200, { post: await readPost(path.basename(fileName, '.json')) });
           return;
         }
 
@@ -111,17 +125,23 @@ const writerApiPlugin = (): Plugin => ({
             return;
           }
 
+          if (post.category !== 'philosophy' && post.category !== 'technical') {
+            sendJson(res, 400, { error: 'Select a category for the homepage.' });
+            return;
+          }
+
           if (!post.title.trim() || !post.date || !post.content.trim()) {
             sendJson(res, 400, { error: 'Title, date, and content are required.' });
             return;
           }
 
-          await writeFile(writerPostPath(post.id), `${JSON.stringify(post, null, 2)}\n`, 'utf8');
+          const fileName = await fileForPost(post.id);
+          await writeFile(path.join(postsDir, fileName), `${JSON.stringify(post, null, 2)}\n`, 'utf8');
           sendJson(res, 200, {
             post,
-            fileName: `${post.id}.json`,
-            path: `src/content/posts/${post.id}.json`,
-            url: `/post/${post.id}`
+            fileName,
+            path: `src/content/posts/${fileName}`,
+            url: `/post/${post.id}/`
           });
           return;
         }
@@ -139,8 +159,5 @@ export default defineConfig({
   base: '/',
   plugins: [react(), writerApiPlugin()],
   assetsInclude: ['**/*.md'],
-  build: {
-    rollupOptions: {
-    }
-  }
+  ssr: { noExternal: ['react-syntax-highlighter'] }
 });
